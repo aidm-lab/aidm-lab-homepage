@@ -1,0 +1,14 @@
+{{ define "main" }}
+  {{ partial "page-hero.html" . }}
+  <article class="section-block article-wrap">
+    <div class="container narrow">
+      <div class="article-meta">
+        {{ with .Date }}<time datetime="{{ .Format "2006-01-02" }}">{{ .Format "2006.01.02" }}</time>{{ end }}
+        {{ with .Params.tags }}<span>{{ delimit . " · " }}</span>{{ end }}
+      </div>
+      <div class="prose">
+        {{ .Content }}
+      </div>
+    </div>
+  </article>
+{{ end }}

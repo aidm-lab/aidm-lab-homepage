@@ -1,0 +1,20 @@
+<article class="person-card">
+  <a class="avatar-link" href="{{ .RelPermalink }}" aria-label="{{ .Title }} 프로필">
+    {{ with .Params.avatar }}
+      <img class="avatar" src="{{ . | relURL }}" alt="{{ $.Title }}">
+    {{ else }}
+      <span class="avatar avatar-placeholder">{{ with .Params.initials }}{{ . }}{{ else }}{{ .Title }}{{ end }}</span>
+    {{ end }}
+  </a>
+  <div class="person-card-body">
+    <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+    {{ with .Params.role }}<p class="person-role">{{ . }}</p>{{ end }}
+    {{ with .Params.interests }}
+      <p class="person-interests">{{ delimit . " · " }}</p>
+    {{ end }}
+    <div class="mini-links">
+      {{ with .Params.email }}<a href="mailto:{{ . }}">Email</a>{{ end }}
+      {{ range .Params.links }}<a href="{{ .url | relURL }}" rel="noopener" target="_blank">{{ .label }}</a>{{ end }}
+    </div>
+  </div>
+</article>

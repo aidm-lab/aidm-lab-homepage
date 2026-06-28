@@ -1,0 +1,157 @@
+{{ define "main" }}
+<section class="hero-section">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      {{ with .Params.hero.eyebrow }}<p class="eyebrow">{{ . }}</p>{{ end }}
+      <h1>{{ .Params.hero.title }}</h1>
+      <p class="hero-subtitle">{{ .Params.hero.subtitle }}</p>
+      <div class="hero-actions">
+        {{ with .Params.hero.primary_button }}<a class="button primary" href="{{ .url | relURL }}">{{ .text }}</a>{{ end }}
+        {{ with .Params.hero.secondary_button }}<a class="button secondary" href="{{ .url | relURL }}">{{ .text }}</a>{{ end }}
+      </div>
+    </div>
+    <div class="hero-panel" aria-label="Research highlights">
+      <div class="orbit orbit-one"></div>
+      <div class="orbit orbit-two"></div>
+      <div class="hero-panel-card floating-card top-card">
+        <span class="metric">AI</span>
+        <span>Learning and reasoning systems</span>
+      </div>
+      <div class="hero-panel-card floating-card bottom-card">
+        <span class="metric">Decision</span>
+        <span>Data-driven decision making</span>
+      </div>
+      <div class="hero-core">
+        <span>{{ .Site.Params.brand.mark }}</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+{{ with .Params.stats }}
+<section class="stats-section">
+  <div class="container stats-grid">
+    {{ range . }}
+      <div class="stat-card">
+        <strong>{{ .value }}</strong>
+        <span>{{ .label }}</span>
+      </div>
+    {{ end }}
+  </div>
+</section>
+{{ end }}
+
+{{ with .Params.focus_areas }}
+<section class="section-block">
+  <div class="container">
+    <div class="section-heading">
+      <p class="eyebrow">Research Focus</p>
+      <h2>우리가 집중하는 문제</h2>
+      <p>AI 모델, 데이터, 최적화, 의사결정 시스템을 연결해 실제 문제를 해결하는 연구를 소개합니다.</p>
+    </div>
+    <div class="feature-grid">
+      {{ range . }}
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">{{ .icon }}</div>
+          <h3>{{ .title }}</h3>
+          <p>{{ .text }}</p>
+        </article>
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}
+
+{{ $projects := where (where .Site.RegularPages "Section" "projects") "Params.featured" true }}
+{{ if $projects }}
+<section class="section-block soft-bg">
+  <div class="container">
+    <div class="section-heading split-heading">
+      <div>
+        <p class="eyebrow">Projects</p>
+        <h2>대표 프로젝트</h2>
+      </div>
+      <a class="text-link" href="{{ "/projects/" | relURL }}">전체 프로젝트 보기</a>
+    </div>
+    <div class="card-grid three">
+      {{ range first 3 $projects.ByDate.Reverse }}
+        {{ partial "project-card.html" . }}
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}
+
+{{ $publications := where (where .Site.RegularPages "Section" "publications") "Params.featured" true }}
+{{ if $publications }}
+<section class="section-block">
+  <div class="container">
+    <div class="section-heading split-heading">
+      <div>
+        <p class="eyebrow">Publications</p>
+        <h2>주요 논문</h2>
+      </div>
+      <a class="text-link" href="{{ "/publications/" | relURL }}">전체 논문 보기</a>
+    </div>
+    <div class="publication-list compact">
+      {{ range first 3 $publications.ByDate.Reverse }}
+        {{ partial "publication-item.html" . }}
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}
+
+{{ $people := where .Site.RegularPages "Section" "people" }}
+{{ if $people }}
+<section class="section-block soft-bg">
+  <div class="container">
+    <div class="section-heading split-heading">
+      <div>
+        <p class="eyebrow">People</p>
+        <h2>함께 연구하는 사람들</h2>
+      </div>
+      <a class="text-link" href="{{ "/people/" | relURL }}">전체 구성원 보기</a>
+    </div>
+    <div class="people-grid home-people-grid">
+      {{ range first 4 $people.ByWeight }}
+        {{ partial "person-card.html" . }}
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}
+
+{{ $news := where .Site.RegularPages "Section" "news" }}
+{{ if $news }}
+<section class="section-block">
+  <div class="container">
+    <div class="section-heading split-heading">
+      <div>
+        <p class="eyebrow">News</p>
+        <h2>최근 소식</h2>
+      </div>
+      <a class="text-link" href="{{ "/news/" | relURL }}">전체 소식 보기</a>
+    </div>
+    <div class="card-grid three">
+      {{ range first 3 $news.ByDate.Reverse }}
+        {{ partial "news-card.html" . }}
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}
+
+{{ with .Params.join_cta }}
+<section class="cta-section">
+  <div class="container cta-box">
+    <div>
+      <p class="eyebrow">Join Us</p>
+      <h2>{{ .title }}</h2>
+      <p>{{ .text }}</p>
+    </div>
+    <a class="button primary" href="{{ .button_url | relURL }}">{{ .button_text }}</a>
+  </div>
+</section>
+{{ end }}
+{{ end }}

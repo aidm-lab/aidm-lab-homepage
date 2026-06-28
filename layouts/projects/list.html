@@ -1,0 +1,11 @@
+{{ define "main" }}
+  {{ partial "page-hero.html" . }}
+  <section class="section-block">
+    <div class="container narrow prose intro-copy">{{ .Content }}</div>
+    <div class="container card-grid two">
+      {{ range .Pages.ByDate.Reverse }}
+        {{ partial "project-card.html" . }}
+      {{ end }}
+    </div>
+  </section>
+{{ end }}

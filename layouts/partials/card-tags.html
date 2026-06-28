@@ -1,0 +1,5 @@
+{{ with .Params.tags }}
+  <div class="tag-row" aria-label="태그">
+    {{ range . }}<span class="tag">{{ . }}</span>{{ end }}
+  </div>
+{{ end }}

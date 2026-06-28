@@ -1,0 +1,35 @@
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="footer-brand" href="{{ "/" | relURL }}">
+        <span class="brand-mark small">{{ .Site.Params.brand.mark }}</span>
+        <span>{{ .Site.Params.brand.name }}</span>
+      </a>
+      <p class="muted">{{ .Site.Params.description }}</p>
+      <p class="muted small-text">{{ .Site.Params.institute }} · {{ .Site.Params.department }}</p>
+    </div>
+
+    <div>
+      <h2 class="footer-title">Pages</h2>
+      <div class="footer-links">
+        {{ range .Site.Menus.footer }}
+          <a href="{{ .URL | relURL }}">{{ .Name }}</a>
+        {{ end }}
+      </div>
+    </div>
+
+    <div>
+      <h2 class="footer-title">Contact</h2>
+      <p class="muted">{{ .Site.Params.address }}</p>
+      {{ with .Site.Params.contact_email }}<p><a href="mailto:{{ . }}">{{ . }}</a></p>{{ end }}
+      <div class="social-row">
+        {{ with .Site.Params.social.github }}<a href="{{ . }}" rel="noopener" target="_blank">GitHub</a>{{ end }}
+        {{ with .Site.Params.social.scholar }}<a href="{{ . }}" rel="noopener" target="_blank">Scholar</a>{{ end }}
+      </div>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>{{ .Site.Params.copyright }}</span>
+    <span>Built with Hugo · Hosted on GitHub Pages</span>
+  </div>
+</footer>

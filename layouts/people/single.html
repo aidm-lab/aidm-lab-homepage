@@ -1,0 +1,32 @@
+{{ define "main" }}
+<section class="person-profile-hero">
+  <div class="container person-profile-grid">
+    <div class="profile-avatar-wrap">
+      {{ with .Params.avatar }}
+        <img class="profile-avatar" src="{{ . | relURL }}" alt="{{ $.Title }}">
+      {{ else }}
+        <span class="profile-avatar avatar-placeholder large">{{ with .Params.initials }}{{ . }}{{ else }}{{ .Title }}{{ end }}</span>
+      {{ end }}
+    </div>
+    <div>
+      <p class="eyebrow">{{ with .Params.group }}{{ . }}{{ else }}People{{ end }}</p>
+      <h1>{{ .Title }}</h1>
+      {{ with .Params.role }}<p class="lead">{{ . }}</p>{{ end }}
+      {{ with .Params.interests }}
+        <div class="tag-row profile-tags">
+          {{ range . }}<span class="tag">{{ . }}</span>{{ end }}
+        </div>
+      {{ end }}
+      <div class="mini-links profile-links">
+        {{ with .Params.email }}<a href="mailto:{{ . }}">Email</a>{{ end }}
+        {{ range .Params.links }}<a href="{{ .url | relURL }}" rel="noopener" target="_blank">{{ .label }}</a>{{ end }}
+      </div>
+    </div>
+  </div>
+</section>
+<article class="section-block">
+  <div class="container narrow prose">
+    {{ .Content }}
+  </div>
+</article>
+{{ end }}

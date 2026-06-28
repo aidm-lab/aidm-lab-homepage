@@ -1,0 +1,22 @@
+{{ define "main" }}
+  {{ partial "page-hero.html" . }}
+  <section class="section-block">
+    <div class="container narrow prose intro-copy">
+      {{ .Content }}
+    </div>
+    <div class="container people-section-list">
+      {{ $groups := slice "Principal Investigator" "PhD Students" "MS Students" "Research Interns" "Alumni" }}
+      {{ range $groups }}
+        {{ $items := where $.Pages.ByWeight "Params.group" . }}
+        {{ if $items }}
+          <section class="people-group">
+            <h2>{{ . }}</h2>
+            <div class="people-grid">
+              {{ range $items }}{{ partial "person-card.html" . }}{{ end }}
+            </div>
+          </section>
+        {{ end }}
+      {{ end }}
+    </div>
+  </section>
+{{ end }}

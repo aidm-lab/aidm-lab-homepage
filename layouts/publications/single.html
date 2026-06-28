@@ -1,0 +1,20 @@
+{{ define "main" }}
+  {{ partial "page-hero.html" . }}
+  <article class="section-block article-wrap">
+    <div class="container narrow">
+      <div class="publication-detail-meta">
+        {{ with .Params.authors }}<p><strong>Authors</strong><br>{{ delimit . ", " }}</p>{{ end }}
+        {{ with .Params.venue }}<p><strong>Venue</strong><br>{{ . }}{{ with $.Params.year }}, {{ . }}{{ end }}</p>{{ end }}
+      </div>
+      {{ partial "card-tags.html" . }}
+      {{ with .Params.links }}
+        <div class="mini-links profile-links">
+          {{ range . }}<a href="{{ .url | relURL }}" rel="noopener" target="_blank">{{ .label }}</a>{{ end }}
+        </div>
+      {{ end }}
+      <div class="prose">
+        {{ .Content }}
+      </div>
+    </div>
+  </article>
+{{ end }}

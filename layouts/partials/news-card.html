@@ -1,0 +1,6 @@
+<article class="content-card news-card">
+  <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>
+  <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+  <p>{{ .Summary }}</p>
+  {{ partial "card-tags.html" . }}
+</article>

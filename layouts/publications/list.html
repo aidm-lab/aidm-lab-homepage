@@ -1,0 +1,16 @@
+{{ define "main" }}
+  {{ partial "page-hero.html" . }}
+  <section class="section-block">
+    <div class="container narrow prose intro-copy">{{ .Content }}</div>
+    <div class="container publication-list">
+      {{ range .Pages.GroupByParam "year" }}
+        <section class="publication-year-group">
+          <h2>{{ .Key }}</h2>
+          {{ range .Pages.ByDate.Reverse }}
+            {{ partial "publication-item.html" . }}
+          {{ end }}
+        </section>
+      {{ end }}
+    </div>
+  </section>
+{{ end }}

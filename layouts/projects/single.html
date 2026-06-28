@@ -1,0 +1,22 @@
+{{ define "main" }}
+  {{ partial "page-hero.html" . }}
+  <article class="section-block article-wrap">
+    <div class="container narrow">
+      <div class="project-meta-grid">
+        {{ with .Params.status }}<div><span>Status</span><strong>{{ . }}</strong></div>{{ end }}
+        {{ with .Params.period }}<div><span>Period</span><strong>{{ . }}</strong></div>{{ end }}
+        {{ with .Params.funding }}<div><span>Funding</span><strong>{{ . }}</strong></div>{{ end }}
+      </div>
+      {{ partial "card-tags.html" . }}
+      {{ with .Params.members }}
+        <div class="info-box">
+          <h2>Members</h2>
+          <p>{{ delimit . ", " }}</p>
+        </div>
+      {{ end }}
+      <div class="prose">
+        {{ .Content }}
+      </div>
+    </div>
+  </article>
+{{ end }}

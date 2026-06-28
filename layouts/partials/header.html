@@ -1,0 +1,25 @@
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="{{ "/" | relURL }}" aria-label="{{ .Site.Title }} home">
+      <span class="brand-mark">{{ .Site.Params.brand.mark }}</span>
+      <span class="brand-text">
+        <span class="brand-name">{{ .Site.Params.brand.name }}</span>
+        <span class="brand-subtitle">{{ .Site.Params.institute }}</span>
+      </span>
+    </a>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
+      <span class="nav-toggle-bar"></span>
+      <span class="sr-only">메뉴 열기</span>
+    </button>
+
+    <nav id="nav-menu" class="nav-menu" aria-label="주 메뉴">
+      {{ $current := . }}
+      {{ range .Site.Menus.main }}
+        {{ $active := or ($current.IsMenuCurrent "main" .) ($current.HasMenuCurrent "main" .) }}
+        <a class="nav-link{{ if $active }} is-active{{ end }}" href="{{ .URL | relURL }}">{{ .Name }}</a>
+      {{ end }}
+      <button class="theme-toggle" type="button" aria-label="색상 모드 전환">◐</button>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,10 @@
+<article class="content-card project-card">
+  <div class="card-topline">
+    {{ with .Params.status }}<span class="status-pill">{{ . }}</span>{{ end }}
+    {{ with .Params.period }}<span class="muted small-text">{{ . }}</span>{{ end }}
+  </div>
+  <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+  <p>{{ with .Params.summary }}{{ . }}{{ else }}{{ .Summary }}{{ end }}</p>
+  {{ partial "card-tags.html" . }}
+  <a class="card-link" href="{{ .RelPermalink }}">자세히 보기 →</a>
+</article>
